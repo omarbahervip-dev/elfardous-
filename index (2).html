@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتحاد طلاب مدرسة الفردوس الثانوية | Student Union</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Cairo', 'sans-serif'],
+                        body: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#F0F4F8',
+                            100: '#D9E2EC',
+                            700: '#1E3A8A',
+                            800: '#172554',
+                            900: '#0F172A',
+                        },
+                        crimson: {
+                            50: '#FEF2F2',
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(circle at 15% 50%, rgba(30, 58, 138, 0.55) 0%, transparent 50%),
+                              radial-gradient(circle at 85% 30%, rgba(220, 38, 38, 0.25) 0%, transparent 45%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-crimson-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. GATEWAY / LANDING SCREEN (واجهة اختيار الدخول)                    -->
+    <!-- ===================================================================== -->
+    <section id="gateway-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-8 relative bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-100">
+        <!-- Decorative Subtle Background Orbs -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-navy-700/5 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-crimson-600/5 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl w-full bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="h-2 w-full bg-gradient-to-l from-navy-900 via-navy-700 to-crimson-600"></div>
+
+            <div class="p-6 sm:p-12 text-center">
+                <!-- Union Emblem / Custom Logo -->
+                <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-md border-4 border-slate-100 p-1.5 flex items-center justify-center mb-6 overflow-hidden" id="gateway-logo-box">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Institutional Badges -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-50 text-navy-700 text-xs sm:text-sm font-bold mb-3 border border-navy-100">
+                    <i class="fa-solid fa-award text-gold-600"></i>
+                    <span>البوابة الرسمية المعتمدة للأنشطة الطلابية</span>
+                </div>
+
+                <h1 id="gateway-site-title" class="text-2xl sm:text-4xl font-black text-navy-900 tracking-tight mb-2">
+                    اتحاد طلاب مدرسة الفردوس الثانوية
+                </h1>
+                <p class="text-sm sm:text-base font-semibold text-crimson-600 tracking-wide uppercase mb-4" dir="ltr">
+                    El Ferdaous Secondary School • Student Union
+                </p>
+                <p class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
+                    مرحباً بكم في المنصة الإلكترونية لاتحاد الطلاب. يرجى اختيار واجهة الدخول المناسبة للمتابعة.
+                </p>
+
+                <!-- Two Entry Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto text-right">
+                    <!-- Card 1: Visitor Mode -->
+                    <button onclick="enterVisitorMode()" class="group relative bg-slate-50 hover:bg-navy-900 rounded-2xl p-6 sm:p-7 border-2 border-slate-200/90 hover:border-navy-900 transition-all duration-300 text-right flex flex-col justify-between shadow-sm hover:shadow-xl cursor-pointer">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-navy-700/10 group-hover:bg-white/15 text-navy-700 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </div>
+                            <h2 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-2 transition-colors">
+                                الدخول كـ متفرج
+                            </h2>
+                            <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed mb-6 transition-colors">
+                                تصفح أحدث أخبار الاتحاد، المسابقات الطلابية، الإعلانات المدرسية، ومعرض صور الفعاليات مباشرة.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-200/80 group-hover:border-white/15">
+                            <span class="text-sm font-bold text-navy-700 group-hover:text-gold-400 transition-colors">تصفح البوابة الآن</span>
+                            <span class="w-8 h-8 rounded-full bg-white group-hover:bg-gold-500 text-navy-900 flex items-center justify-center text-xs transition-transform group-hover:-translate-x-1">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Card 2: Admin Mode -->
+                    <button onclick="openAdminLoginModal()" class="group relative bg-slate-50 hover:bg-crimson-600 rounded-2xl p-6 sm:p-7 border-2 border-slate-200/90 hover:border-crimson-600 transition-all duration-300 text-right flex flex-col justify-between shadow-sm hover:shadow-xl cursor-pointer">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-crimson-600/10 group-hover:bg-white/15 text-crimson-600 group-hover:text-white flex items-center justify-center text-2xl mb-5 transition-colors">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h2 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-2 transition-colors">
+                                الدخول كـ مشرف
+                            </h2>
+                            <p class="text-sm text-slate-600 group-hover:text-red-100 leading-relaxed mb-6 transition-colors">
+                                لوحة التحكم الخاصة بالمشرف الأول والمشرفين المعتمدين لنشر المقالات، رفع الصور، وإدارة الصلاحيات.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-200/80 group-hover:border-white/15">
+                            <span class="text-sm font-bold text-crimson-600 group-hover:text-white transition-colors">تسجيل الدخول بالرقم السري</span>
+                            <span class="w-8 h-8 rounded-full bg-white group-hover:bg-navy-900 text-crimson-600 group-hover:text-white flex items-center justify-center text-xs transition-transform group-hover:-translate-x-1">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Cloud Sync Indicator -->
+                <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500">
+                    <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span id="cloud-status-text">متصل بقاعدة البيانات السحابية (التعديلات محفوظة تلقائياً)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN APPLICATION SHELL (VISITOR PORTAL & ADMIN DASHBOARD)          -->
+    <!-- ===================================================================== -->
+    <div id="app-shell" class="hidden flex-col min-h-screen">
+
+        <!-- Sticky Top Navigation Bar -->
+        <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20 gap-4">
+                    <!-- Brand / Logo -->
+                    <div class="flex items-center gap-3.5 cursor-pointer" onclick="scrollToTop()">
+                        <div id="nav-logo-box" class="w-12 h-12 rounded-full bg-white border-2 border-slate-200 p-0.5 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                            <!-- Rendered dynamically -->
+                        </div>
+                        <div>
+                            <h1 id="nav-site-title" class="text-base sm:text-lg font-black text-navy-900 leading-tight line-clamp-1">
+                                اتحاد طلاب مدرسة الفردوس الثانوية
+                            </h1>
+                            <p class="text-[11px] sm:text-xs font-semibold text-crimson-600">
+                                المكتب التنفيذي لاتحاد الطلاب
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Center Links (Visitor Mode Only) -->
+                    <nav id="visitor-nav-links" class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-600">
+                        <a href="#hero-section" class="hover:text-navy-700 transition-colors">الرئيسية</a>
+                        <a href="#articles-section" class="hover:text-navy-700 transition-colors">الأخبار والمقالات</a>
+                        <a href="#members-section" class="hover:text-navy-700 transition-colors">أهم الأعضاء</a>
+                        <a href="#gallery-section" class="hover:text-navy-700 transition-colors">معرض الصور</a>
+                    </nav>
+
+                    <!-- Right Action Buttons -->
+                    <div class="flex items-center gap-2.5">
+                        <!-- Current Role Pill -->
+                        <span id="current-role-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                            <i class="fa-solid fa-eye text-navy-700"></i>
+                            <span>وضع المتفرج</span>
+                        </span>
+
+                        <!-- Admin Preview Switcher -->
+                        <button id="btn-toggle-preview" onclick="toggleAdminVisitorPreview()" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-eye"></i>
+                            <span id="btn-toggle-preview-text">معاينة كمتفرج</span>
+                        </button>
+
+                        <!-- Admin Login Button (When in Visitor Mode) -->
+                        <button id="btn-nav-admin-login" onclick="openAdminLoginModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 hover:bg-navy-700 text-white transition-colors shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span class="hidden sm:inline">دخول المشرفين</span>
+                        </button>
+
+                        <!-- Return to Gateway / Logout -->
+                        <button onclick="returnToGateway()" title="العودة لواجهة الاختيار" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-crimson-50 text-slate-700 hover:text-crimson-600 border border-slate-200 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span class="hidden sm:inline">تغيير الواجهة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- A. VISITOR PORTAL VIEW (واجهة المتفرج)                            -->
+        <!-- ================================================================= -->
+        <main id="visitor-view" class="flex-grow">
+            <!-- Hero Banner -->
+            <section id="hero-section" class="hero-pattern text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 text-right">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-gold-400 text-xs sm:text-sm font-bold mb-5">
+                            <i class="fa-solid fa-star"></i>
+                            <span>معاً نصنع مستقبلاً طلابياً متميزاً</span>
+                        </div>
+                        <h2 id="hero-headline" class="text-3xl sm:text-5xl font-black leading-tight mb-5">
+                            صوت الطالب.. قيادة، إبداع، ومشاركة فاعلة
+                        </h2>
+                        <p id="hero-subtitle" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                            المنصة الرسمية لاتحاد طلاب مدرسة الفردوس الثانوية لمتابعة كافة الأنشطة الثقافية، الرياضية، الاجتماعية، والمسابقات العلمية أولاً بأول.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3.5">
+                            <a href="#articles-section" class="px-6 py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-crimson-600/25 flex items-center gap-2">
+                                <i class="fa-regular fa-newspaper"></i>
+                                <span>تصفح أحدث الأخبار</span>
+                            </a>
+                            <a href="#gallery-section" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm sm:text-base transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-images"></i>
+                                <span>معرض الفعاليات</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Institutional Stats Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 text-center">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center text-xl mb-3">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                            <div id="stat-articles-count" class="text-2xl sm:text-3xl font-black text-white mb-1">0</div>
+                            <div class="text-xs text-slate-300 font-medium">مقال وخبر</div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 text-center">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-crimson-500/20 text-crimson-400 flex items-center justify-center text-xl mb-3">
+                                <i class="fa-solid fa-camera-retro"></i>
+                            </div>
+                            <div id="stat-gallery-count" class="text-2xl sm:text-3xl font-black text-white mb-1">0</div>
+                            <div class="text-xs text-slate-300 font-medium">صورة موثقة</div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 text-center">
+                            <div class="w-11 h-11 mx-auto rounded-xl bg-blue-400/20 text-blue-300 flex items-center justify-center text-xl mb-3">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <div id="stat-committees-count" class="text-2xl sm:text-3xl font-black text-white mb-1">5</div>
+                            <div class="text-xs text-slate-300 font-medium">لجان طلابية</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News & Articles Section -->
+            <section id="articles-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-crimson-600 font-bold text-sm tracking-wide">المركز الإعلامي للاتحاد</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">أحدث الأخبار والمقالات</h3>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative w-full md:w-72">
+                        <input type="text" id="visitor-search-input" oninput="renderVisitorArticles()" placeholder="ابحث في المقالات والأخبار..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-navy-700 focus:ring-2 focus:ring-navy-700/10 outline-none text-sm transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8">
+                    <button onclick="setArticleFilter('الكل')" data-cat="الكل" class="filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white whitespace-nowrap transition-all cursor-pointer">الكل</button>
+                    <button onclick="setArticleFilter('أخبار الاتحاد')" data-cat="أخبار الاتحاد" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap transition-all cursor-pointer">أخبار الاتحاد</button>
+                    <button onclick="setArticleFilter('مسابقات')" data-cat="مسابقات" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap transition-all cursor-pointer">مسابقات</button>
+                    <button onclick="setArticleFilter('أنشطة طلابية')" data-cat="أنشطة طلابية" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap transition-all cursor-pointer">أنشطة طلابية</button>
+                    <button onclick="setArticleFilter('إعلانات هامة')" data-cat="إعلانات هامة" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap transition-all cursor-pointer">إعلانات هامة</button>
+                </div>
+
+                <!-- Articles Grid -->
+                <div id="visitor-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- Key School & Union Members Section -->
+            <section id="members-section" class="bg-white border-t border-slate-200/80 py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-crimson-600 font-bold text-sm">قيادات المدرسة والمكتب التنفيذي</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">أهم الأعضاء في المدرسة</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">
+                            نخبة من قيادات إدارة المدرسة والطلاب المتميزين وأعضاء المكتب التنفيذي لاتحاد الطلاب.
+                        </p>
+                    </div>
+
+                    <!-- Members Grid -->
+                    <div id="visitor-members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Photo Gallery Section -->
+            <section id="gallery-section" class="bg-slate-100/80 border-t border-slate-200/80 py-14 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="text-crimson-600 font-bold text-sm">توثيق اللحظات المميزة</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">معرض صور الفعاليات والأنشطة</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">
+                            تصفح الصور مصنفة حسب الألبومات لكل فعالية ونشاط في مدرسة الفردوس الثانوية.
+                        </p>
+                    </div>
+
+                    <!-- Albums Filter Bar -->
+                    <div id="visitor-albums-bar" class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto pb-4 mb-8">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Gallery Grid -->
+                    <div id="visitor-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- B. ADMIN DASHBOARD VIEW (لوحة تحكم المشرف)                        -->
+        <!-- ================================================================= -->
+        <main id="admin-view" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <!-- Admin Header Banner -->
+            <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson-600 flex items-center justify-center text-2xl shrink-0 shadow-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="admin-badge-level" class="px-2.5 py-0.5 rounded-md bg-gold-500 text-navy-900 text-xs font-black">
+                                المشرف الأول
+                            </span>
+                            <span class="text-xs text-emerald-400 flex items-center gap-1 font-medium">
+                                <i class="fa-solid fa-cloud-check"></i> حفظ سحابي فوري
+                            </span>
+                        </div>
+                        <h2 id="admin-welcome-name" class="text-xl sm:text-2xl font-black">لوحة إدارة اتحاد الطلاب</h2>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-0.5">جميع التعديلات التي تجريها هنا تُحفظ تلقائياً وتظهر لجميع الزوار فوراً.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Online Active Devices Counter (Visible to Admins Only) -->
+                    <div id="admin-online-devices-badge" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-inner" title="عدد المتصفحات والأجهزة الفاتحة للموقع حالياً">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        <span>الأجهزة المتصلة الآن:</span>
+                        <span id="online-devices-count" class="px-2 py-0.5 rounded-md bg-emerald-500 text-navy-900 font-black text-xs sm:text-sm">1</span>
+                    </div>
+
+                    <button onclick="toggleAdminVisitorPreview()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold border border-white/15 transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>معاينة الموقع كمتفرج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-Admin Own PIN Card (Visible Only to Sub-Admins; Cannot View Others or Edit) -->
+            <div id="sub-admin-own-pin-card" class="hidden bg-white rounded-2xl p-4 sm:px-6 mb-6 border border-navy-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-extrabold text-navy-900">الرقم السري الخاص بحسابك فقط</p>
+                        <p class="text-[11px] text-slate-500">يمكنك الاطلاع على رقمك السري فقط، وتعديل الأرقام السرية متاح للمشرف الأول فقط.</p>
+                    </div>
+                </div>
+                <div class="px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 flex items-center gap-2 self-start sm:self-center">
+                    <span class="text-xs font-bold text-slate-500">رقمك السري:</span>
+                    <span id="sub-admin-own-pin-value" dir="ltr" class="font-mono font-black text-sm text-navy-900">----</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-bold">للقراءة فقط</span>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-8 border-b border-slate-200">
+                <button onclick="switchAdminTab('articles')" data-tab="articles" class="admin-tab active px-5 py-3 rounded-xl text-sm font-bold bg-navy-900 text-white flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>إدارة المقالات والأخبار</span>
+                </button>
+                <button onclick="switchAdminTab('gallery')" data-tab="gallery" class="admin-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer">
+                    <i class="fa-solid fa-images"></i>
+                    <span>الألبومات ومعرض الصور</span>
+                </button>
+                <button onclick="switchAdminTab('members')" data-tab="members" class="admin-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>أهم الأعضاء</span>
+                </button>
+                <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>هوية الموقع واللوجو</span>
+                </button>
+                <!-- Super Admin Exclusive Tab -->
+                <button id="tab-btn-supervisors" onclick="switchAdminTab('supervisors')" data-tab="supervisors" class="admin-tab hidden px-5 py-3 rounded-xl text-sm font-bold bg-white text-crimson-600 hover:bg-crimson-50 border border-crimson-200 items-center gap-2 whitespace-nowrap transition-all cursor-pointer">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>إدارة المشرفين (المشرف الأول)</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: ARTICLES MANAGEMENT -->
+            <div id="admin-tab-articles" class="admin-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Add/Edit Article Form -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card sticky top-24">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 id="article-form-title" class="text-lg font-black text-navy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square text-crimson-600"></i>
+                                <span>نشر مقال أو خبر جديد</span>
+                            </h3>
+                            <button id="btn-cancel-article-edit" onclick="resetArticleForm()" class="hidden text-xs font-bold text-slate-500 hover:text-crimson-600 cursor-pointer">
+                                إلغاء التعديل
+                            </button>
+                        </div>
+
+                        <form id="article-form" onsubmit="handleSaveArticle(event)" class="space-y-4">
+                            <input type="hidden" id="edit-article-id" value="">
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">عنوان المقال أو الخبر *</label>
+                                <input type="text" id="article-title-input" required placeholder="مثال: انطلاق مسابقة أوائل الطلبة..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">التصنيف *</label>
+                                <select id="article-category-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                                    <option value="أخبار الاتحاد">أخبار الاتحاد</option>
+                                    <option value="مسابقات">مسابقات</option>
+                                    <option value="أنشطة طلابية">أنشطة طلابية</option>
+                                    <option value="إعلانات هامة">إعلانات هامة</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">صورة الغلاف (رفع من الجهاز أو رابط)</label>
+                                <div class="flex flex-col gap-2">
+                                    <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-slate-300 hover:border-navy-700 bg-slate-50 hover:bg-navy-50/30 text-slate-600 text-xs font-bold cursor-pointer transition-colors">
+                                        <i class="fa-solid fa-cloud-arrow-up text-navy-700 text-base"></i>
+                                        <span>اختر صورة من هاتفك أو جهازك</span>
+                                        <input type="file" id="article-file-input" accept="image/*" onchange="handleArticleImageUpload(event)" class="hidden">
+                                    </label>
+                                    <input type="text" id="article-image-url" placeholder="أو الصق رابط صورة مباشر (اختياري)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none">
+                                </div>
+                                <div id="article-image-preview-wrap" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200 h-32">
+                                    <img id="article-image-preview" src="" alt="معاينة" class="w-full h-full object-cover">
+                                    <button type="button" onclick="clearArticleImage()" class="absolute top-2 left-2 w-7 h-7 rounded-full bg-crimson-600 text-white text-xs flex items-center justify-center shadow cursor-pointer">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">محتوى المقال الكامل *</label>
+                                <textarea id="article-content-input" rows="5" required placeholder="اكتب تفاصيل الخبر أو المقال هنا بوضوح..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm leading-relaxed"></textarea>
+                            </div>
+
+                            <button type="submit" id="btn-submit-article" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-700 text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>نشر المقال وحفظه</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Existing Articles List -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-black text-navy-900">المقالات المنشورة (<span id="admin-articles-count">0</span>)</h3>
+                    </div>
+                    <div id="admin-articles-list" class="space-y-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: GALLERY & ALBUMS MANAGEMENT -->
+            <div id="admin-tab-gallery" class="admin-tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Albums Manager + Add/Edit Photo Form -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- Album Creation Card -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
+                        <h3 class="text-base font-black text-navy-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-folder-plus text-gold-600"></i>
+                            <span>إدارة الألبومات</span>
+                        </h3>
+                        <form onsubmit="handleAddAlbum(event)" class="flex gap-2 mb-4">
+                            <input type="text" id="new-album-name-input" required placeholder="اسم ألبوم جديد (مثال: حفل التكريم)" class="flex-grow px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-xs">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-700 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors">
+                                إضافة
+                            </button>
+                        </form>
+                        <div id="admin-albums-chips" class="flex flex-wrap gap-1.5">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Add/Edit Photo Form -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 id="photo-form-title" class="text-lg font-black text-navy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-camera text-crimson-600"></i>
+                                <span>إضافة صورة لألبوم</span>
+                            </h3>
+                            <button id="btn-cancel-photo-edit" onclick="resetPhotoForm()" class="hidden text-xs font-bold text-slate-500 hover:text-crimson-600 cursor-pointer">
+                                إلغاء
+                            </button>
+                        </div>
+
+                        <form id="photo-form" onsubmit="handleSavePhoto(event)" class="space-y-4">
+                            <input type="hidden" id="edit-photo-id" value="">
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر الألبوم *</label>
+                                <select id="gallery-album-select" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm font-bold text-navy-900">
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+
+                            <div id="photo-upload-section">
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر الصورة *</label>
+                                <label class="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-slate-300 hover:border-crimson-600 bg-slate-50 hover:bg-crimson-50/20 text-slate-600 cursor-pointer transition-colors">
+                                    <i class="fa-solid fa-image text-2xl text-crimson-600"></i>
+                                    <span class="text-xs font-bold">اضغط لاختيار صورة من جهازك</span>
+                                    <span class="text-[11px] text-slate-400">يتم ضغط الصورة تلقائياً لضمان سرعة التحميل</span>
+                                    <input type="file" id="gallery-file-input" accept="image/*" onchange="handleGalleryFileUpload(event)" class="hidden">
+                                </label>
+                                <input type="text" id="gallery-url-input" placeholder="أو الصق رابط صورة مباشر هنا" class="mt-2 w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none">
+                            </div>
+
+                            <div id="gallery-preview-wrap" class="hidden rounded-xl overflow-hidden border border-slate-200 h-40">
+                                <img id="gallery-image-preview" src="" alt="معاينة" class="w-full h-full object-cover">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">وصف الصورة / عنوان الفعالية *</label>
+                                <input type="text" id="gallery-caption-input" required placeholder="مثال: تكريم الطلاب المتفوقين في طابور الصباح" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+
+                            <button type="submit" id="btn-submit-photo" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>حفظ في الألبوم</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Gallery Items Grid -->
+                <div class="lg:col-span-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 class="text-lg font-black text-navy-900">صور المعرض الحالية (<span id="admin-gallery-count">0</span>)</h3>
+                        <select id="admin-gallery-album-filter" onchange="renderAdminGalleryGrid()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-navy-900 outline-none">
+                            <option value="الكل">كل الألبومات</option>
+                        </select>
+                    </div>
+                    <div id="admin-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: IMPORTANT MEMBERS MANAGEMENT -->
+            <div id="admin-tab-members" class="admin-tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Add/Edit Member Form -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card sticky top-24">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 id="member-form-title" class="text-lg font-black text-navy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-crimson-600"></i>
+                                <span>إضافة عضو مهم</span>
+                            </h3>
+                            <button id="btn-cancel-member-edit" onclick="resetMemberForm()" class="hidden text-xs font-bold text-slate-500 hover:text-crimson-600 cursor-pointer">
+                                إلغاء
+                            </button>
+                        </div>
+
+                        <form id="member-form" onsubmit="handleSaveMember(event)" class="space-y-4">
+                            <input type="hidden" id="edit-member-id" value="">
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">صورة العضو *</label>
+                                <label class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-dashed border-slate-300 hover:border-navy-700 bg-slate-50 hover:bg-navy-50/30 text-slate-600 cursor-pointer transition-colors">
+                                    <i class="fa-solid fa-user-circle text-2xl text-navy-700"></i>
+                                    <span class="text-xs font-bold">اختر صورة شخصية من جهازك</span>
+                                    <input type="file" id="member-file-input" accept="image/*" onchange="handleMemberPhotoUpload(event)" class="hidden">
+                                </label>
+                                <input type="text" id="member-photo-url" placeholder="أو الصق رابط صورة مباشر (اختياري)" class="mt-2 w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none">
+                                <div id="member-preview-wrap" class="hidden mt-2 w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-navy-700 shadow">
+                                    <img id="member-image-preview" src="" alt="معاينة" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم الكامل *</label>
+                                <input type="text" id="member-name-input" required placeholder="مثال: أ. فلان الفلاني / الطالب أحمد..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">المنصب / الصفة في المدرسة *</label>
+                                <input type="text" id="member-role-input" required placeholder="مثال: مدير المدرسة / أمين اتحاد الطلاب" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">نبذة مختصرة (اختياري)</label>
+                                <textarea id="member-bio-input" rows="2" placeholder="كلمة ترحيبية أو دور العضو في الأنشطة..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" id="btn-submit-member" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-700 text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-check"></i>
+                                <span>حفظ العضو</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Members List -->
+                <div class="lg:col-span-8">
+                    <h3 class="text-lg font-black text-navy-900 mb-4">الأعضاء المسجلون (<span id="admin-members-count">0</span>)</h3>
+                    <div id="admin-members-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SITE IDENTITY & LOGO SETTINGS -->
+            <div id="admin-tab-settings" class="admin-tab-panel hidden max-w-3xl mx-auto">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card">
+                    <h3 class="text-xl font-black text-navy-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-palette text-crimson-600"></i>
+                        <span>تخصيص هوية الموقع واللوجو</span>
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-6">يمكنك تعديل شعار التطبيق، اسم الاتحاد، والنصوص الرئيسية وستُحفظ التعديلات بشكل دائم.</p>
+
+                    <form onsubmit="handleSaveSettings(event)" class="space-y-6">
+                        <!-- Logo Upload & Preview -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-6">
+                            <div id="settings-logo-preview" class="w-24 h-24 rounded-full bg-white border-4 border-white shadow-md flex items-center justify-center overflow-hidden shrink-0">
+                                <!-- Rendered dynamically -->
+                            </div>
+                            <div class="flex-grow text-center sm:text-right">
+                                <h4 class="font-bold text-navy-900 text-sm mb-1">شعار اتحاد الطلاب (Logo)</h4>
+                                <p class="text-xs text-slate-500 mb-3">ارفع صورة شعار جديدة بصيغة PNG أو JPG ليظهر في جميع صفحات الموقع.</p>
+                                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                                    <label class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-700 text-white text-xs font-bold cursor-pointer transition-colors inline-flex items-center gap-2">
+                                        <i class="fa-solid fa-upload"></i>
+                                        <span>رفع لوجو جديد</span>
+                                        <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="resetDefaultLogo()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold cursor-pointer transition-colors">
+                                        استعادة الشعار الافتراضي
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم الاتحاد / الموقع</label>
+                                <input type="text" id="setting-site-title" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">عدد اللجان الطلابية</label>
+                                <input type="number" id="setting-committees" min="1" max="20" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">العنوان الترحيبي الرئيسي (Hero Title)</label>
+                            <input type="text" id="setting-hero-headline" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">الوصف التعريفي للاتحاد</label>
+                            <textarea id="setting-hero-subtitle" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm leading-relaxed"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-700 text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>حفظ إعدادات الهوية واللوجو</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 4: SUPERVISORS MANAGEMENT (SUPER ADMIN 10102010 ONLY) -->
+            <div id="admin-tab-supervisors" class="admin-tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Add New Supervisor Form -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-50 text-crimson-600 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>صلاحية حصرية للمشرف الأول</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy-900 mb-2">إضافة مشرف جديد</h3>
+                        <p class="text-xs text-slate-500 mb-5 leading-relaxed">
+                            قم بإضافة مشرف جديد وحدد له رقماً سرياً خاصاً ليتمكن من الدخول وإضافة المقالات والصور.
+                        </p>
+
+                        <form onsubmit="handleAddSupervisor(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المشرف *</label>
+                                <input type="text" id="sup-name-input" required placeholder="مثال: أ. محمد محمود / الطالب أحمد علي" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الصفة / اللجنة *</label>
+                                <input type="text" id="sup-role-input" required placeholder="مثال: أمين الاتحاد / مقرر اللجنة الثقافية" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الرقم السري الخاص بالمشرف *</label>
+                                <input type="text" id="sup-pin-input" required minlength="4" placeholder="أدخل رقماً سرياً (مثال: 202655)" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-sm text-right font-mono">
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>إضافة المشرف وتفعيل رقمه السري</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Supervisors List -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
+                        <h3 class="text-lg font-black text-navy-900 mb-4">قائمة المشرفين المعتمدين</h3>
+
+                        <!-- Master Super Admin Static Card -->
+                        <div class="p-4 rounded-2xl bg-navy-900 text-white mb-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-gold-500 text-navy-900 flex items-center justify-center text-lg font-black">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm">المشرف الأول (المدير العام للنظام)</h4>
+                                    <p class="text-xs text-slate-300">صلاحيات كاملة لإدارة المحتوى والمشرفين</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-white/10 font-mono text-xs font-bold text-gold-400">
+                                PIN: 10102010
+                            </span>
+                        </div>
+
+                        <!-- Dynamic Sub-Admins List -->
+                        <div id="supervisors-list" class="space-y-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Institutional Footer -->
+        <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-3.5 text-center md:text-right">
+                        <div id="footer-logo-box" class="w-12 h-12 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+                            <!-- Rendered dynamically -->
+                        </div>
+                        <div>
+                            <h4 id="footer-site-title" class="text-white font-black text-base">اتحاد طلاب مدرسة الفردوس الثانوية</h4>
+                            <p class="text-xs text-slate-400">El Ferdaous Secondary School Student Union</p>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-400 text-center md:text-left">
+                        <p>جميع الحقوق محفوظة &copy; <span id="footer-year">2026</span> اتحاد طلاب مدرسة الفردوس الثانوية</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MODALS (ADMIN LOGIN, ARTICLE READER, PHOTO LIGHTBOX)               -->
+    <!-- ===================================================================== -->
+
+    <!-- Admin PIN Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeAdminLoginModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-key"></i>
+            </div>
+
+            <h3 class="text-xl font-black text-navy-900 text-center mb-1">تسجيل دخول المشرفين</h3>
+            <p class="text-xs sm:text-sm text-slate-500 text-center mb-6">
+                أدخل الرقم السري الخاص بالمشرف الأول أو المشرف المعتمد للمتابعة.
+            </p>
+
+            <form onsubmit="handleAdminPinSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">الرقم السري (PIN)</label>
+                    <input type="password" id="admin-pin-input" required placeholder="••••••••" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-navy-700 outline-none text-center text-xl font-mono tracking-widest">
+                </div>
+
+                <div id="login-error-alert" class="hidden p-3 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-600 text-xs font-bold text-center">
+                    <i class="fa-solid fa-circle-exclamation ml-1"></i>
+                    <span>الرقم السري غير صحيح، يرجى المحاولة مرة أخرى.</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-crimson-600 text-white font-bold text-sm transition-colors shadow-lg cursor-pointer">
+                    دخول إلى لوحة التحكم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Article Full Reader Modal -->
+    <div id="article-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
+            <div class="relative h-64 sm:h-80 bg-slate-900">
+                <img id="reader-article-image" src="" alt="صورة المقال" class="w-full h-full object-cover">
+                <button onclick="closeArticleReader()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 hover:bg-crimson-600 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="reader-article-category" class="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-crimson-600 text-white text-xs font-bold shadow">
+                    أخبار الاتحاد
+                </span>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mb-3">
+                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-navy-700"></i> <span id="reader-article-date"></span></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-user-pen text-crimson-600"></i> <span id="reader-article-author"></span></span>
+                </div>
+
+                <h2 id="reader-article-title" class="text-2xl sm:text-3xl font-black text-navy-900 leading-snug mb-5"></h2>
+
+                <div id="reader-article-content" class="text-slate-700 text-base leading-loose whitespace-pre-line border-t border-slate-100 pt-5"></div>
+
+                <div class="mt-8 pt-5 border-t border-slate-100 flex justify-end">
+                    <button onclick="closeArticleReader()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-colors cursor-pointer">
+                        إغلاق المقال
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="photo-lightbox-modal" onclick="closePhotoLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full flex flex-col items-center">
+            <div class="w-full flex justify-end mb-3">
+                <button onclick="closePhotoLightbox()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-crimson-600 text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <img id="lightbox-img" src="" alt="معاينة مكبرة" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-white/10 object-contain">
+            <p id="lightbox-caption" class="text-white font-bold text-base sm:text-lg text-center mt-4 px-4"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FIREBASE FIRESTORE & APPLICATION LOGIC                             -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue, push, onDisconnect, serverTimestamp, remove } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        // ==========================================
+        // CONSTANTS & DEFAULT DATA (SAME DATABASE CONFIG & PATH)
+        // ==========================================
+        const SUPER_ADMIN_PIN = '10102010';
+        const LOCAL_STORAGE_KEY = 'ferdaous_su_portal_v3';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDgsfZ3YEcDRie3Clf5NRUVCTq1prvCSf8",
+            authDomain: "elfardous-3e1e7.firebaseapp.com",
+            databaseURL: "https://elfardous-3e1e7-default-rtdb.firebaseio.com",
+            projectId: "elfardous-3e1e7",
+            storageBucket: "elfardous-3e1e7.firebasestorage.app",
+            messagingSenderId: "501785978475",
+            appId: "1:501785978475:web:a10cc95cad8019ca53f32e",
+            measurementId: "G-2N33W58R3S"
+        };
+
+        const DEFAULT_EMBLEM_SVG = `
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E3A8A"/>
+                        <stop offset="100%" stop-color="#0F172A"/>
+                    </linearGradient>
+                    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#EF4444"/>
+                        <stop offset="100%" stop-color="#B91C1C"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="url(#navyGrad)" stroke-width="6"/>
+                <circle cx="100" cy="100" r="85" fill="none" stroke="url(#redGrad)" stroke-width="2.5" stroke-dasharray="6 3"/>
+                <polygon points="100,24 118,74 172,74 128,106 144,158 100,126 56,158 72,106 28,74 82,74" fill="url(#navyGrad)"/>
+                <polygon points="100,24 118,74 100,100" fill="#2563EB" opacity="0.4"/>
+                <path d="M68,94 Q84,88 100,96 Q116,88 132,94 L132,120 Q116,112 100,120 Q84,112 68,120 Z" fill="#FFFFFF"/>
+                <line x1="100" y1="96" x2="100" y2="120" stroke="#0F172A" stroke-width="2.5"/>
+                <rect x="96" y="64" width="8" height="28" rx="2" fill="url(#redGrad)"/>
+                <polygon points="96,64 104,64 100,54" fill="#F59E0B"/>
+                <rect x="34" y="144" width="132" height="24" rx="12" fill="url(#redGrad)"/>
+                <text x="100" y="160" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="900" font-size="11.5">اتحاد طلاب الفردوس</text>
+            </svg>
+        `;
+
+        function createPlaceholderCover(title, bg1 = '#0F172A', bg2 = '#1E3A8A') {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+                <rect width="800" height="450" fill="url(#g)"/>
+                <circle cx="700" cy="80" r="140" fill="#FFFFFF" opacity="0.05"/>
+                <circle cx="100" cy="380" r="120" fill="#DC2626" opacity="0.15"/>
+                <text x="400" y="215" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-weight="bold" font-size="30">${title}</text>
+                <text x="400" y="260" text-anchor="middle" fill="#FBBF24" font-family="Tajawal, Arial, sans-serif" font-size="18">اتحاد طلاب مدرسة الفردوس الثانوية</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function createAvatarPlaceholder(name = 'عضو') {
+            const initial = (name || 'ع').trim().charAt(0);
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+                <defs><linearGradient id="av" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
+                <rect width="300" height="300" fill="url(#av)"/>
+                <text x="150" y="172" text-anchor="middle" fill="#FBBF24" font-family="Cairo, Arial, sans-serif" font-weight="bold" font-size="110">${initial}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_SETTINGS = {
+            siteTitle: 'اتحاد طلاب مدرسة الفردوس الثانوية',
+            heroHeadline: 'صوت الطالب.. قيادة، إبداع، ومشاركة فاعلة',
+            heroSubtitle: 'المنصة الرسمية لاتحاد طلاب مدرسة الفردوس الثانوية لمتابعة كافة الأنشطة الثقافية، الرياضية، الاجتماعية، والمسابقات العلمية أولاً بأول.',
+            committeesCount: 5,
+            customLogo: ''
+        };
+
+        const DEFAULT_ARTICLES = [
+            {
+                id: 'art-1',
+                title: 'انطلاق أعمال المكتب التنفيذي لاتحاد طلاب مدرسة الفردوس الثانوية',
+                category: 'أخبار الاتحاد',
+                date: '2026-10-01',
+                author: 'المشرف الأول',
+                image: createPlaceholderCover('المكتب التنفيذي لاتحاد الطلاب', '#0F172A', '#1E3A8A'),
+                content: 'يسر اتحاد طلاب مدرسة الفردوس الثانوية أن يعلن عن بدء خطة الأنشطة الطلابية للعام الدراسي الجديد بمشاركة كافة اللجان الخمس (الثقافية، الرياضية، الاجتماعية، العلمية، والفنية).\n\nنرحب بكافة مقترحات وأفكار زملائنا الطلاب للارتقاء بالأنشطة المدرسية وتمثيل صوت الطالب بأفضل صورة.'
+            },
+            {
+                id: 'art-2',
+                title: 'فتح باب التقديم في مسابقة أوائل الطلبة ودوري المعلومات',
+                category: 'مسابقات',
+                date: '2026-10-12',
+                author: 'المشرف الأول',
+                image: createPlaceholderCover('مسابقة أوائل الطلبة', '#991B1B', '#DC2626'),
+                content: 'تعلن اللجنة العلمية والثقافية باتحاد الطلاب عن فتح باب التسجيل لفصول المدرسة للمشاركة في دوري أوائل الطلبة للمرحلة الثانوية.\n\nتُمنح شهادات تقدير وجوائز قيمة للفصول الفائزة في طابور الصباح.'
+            }
+        ];
+
+        const DEFAULT_ALBUMS = ['الأنشطة العامة', 'التكريمات والمسابقات', 'اجتماعات الاتحاد'];
+
+        const DEFAULT_GALLERY = [
+            {
+                id: 'gal-1',
+                album: 'اجتماعات الاتحاد',
+                url: createPlaceholderCover('اجتماع مجلس اتحاد الطلاب', '#0F172A', '#1E40AF'),
+                caption: 'الاجتماع الدوري للمكتب التنفيذي لاتحاد طلاب المدرسة',
+                date: '2026-10-05'
+            },
+            {
+                id: 'gal-2',
+                album: 'التكريمات والمسابقات',
+                url: createPlaceholderCover('تكريم الطلاب المتفوقين', '#7F1D1D', '#B91C1C'),
+                caption: 'حفل تكريم أوائل الطلبة والمتميزين في الأنشطة المدرسية',
+                date: '2026-10-18'
+            }
+        ];
+
+        const DEFAULT_MEMBERS = [
+            {
+                id: 'mem-1',
+                name: 'مدير مدرسة الفردوس الثانوية',
+                role: 'الراعي الأول للأنشطة الطلابية',
+                bio: 'دعم مستمر لمبادرات الطلاب وتنمية روح القيادة والابتكار داخل المدرسة.',
+                photo: createAvatarPlaceholder('م')
+            },
+            {
+                id: 'mem-2',
+                name: 'أمين اتحاد طلاب المدرسة',
+                role: 'رئيس المكتب التنفيذي',
+                bio: 'تمثيل طلاب المدرسة وتنسيق العمل بين اللجان الخمس لتحقيق تطلعات الطلاب.',
+                photo: createAvatarPlaceholder('أ')
+            }
+        ];
+
+        // ==========================================
+        // APPLICATION STATE
+        // ==========================================
+        let appState = {
+            settings: { ...DEFAULT_SETTINGS },
+            articles: [...DEFAULT_ARTICLES],
+            albums: [...DEFAULT_ALBUMS],
+            gallery: [...DEFAULT_GALLERY],
+            members: [...DEFAULT_MEMBERS],
+            supervisors: []
+        };
+
+        let currentUser = {
+            role: 'visitor',
+            name: 'متفرج',
+            isPreviewingVisitor: false
+        };
+
+        let activeArticleFilter = 'الكل';
+        let activeAlbumFilter = 'الكل';
+        let activeAdminTab = 'articles';
+        let rtdb = null;
+        let unionDbRef = null;
+        let isSavingToCloud = false;
+        let onlineDevicesCount = 1;
+
+        // ==========================================
+        // INITIALIZATION & FIREBASE REALTIME DATABASE SYNC
+        // ==========================================
+        function initApplication() {
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 1. Load cached local state first for instant render
+            loadFromLocalStorage();
+            applySettingsToUI();
+            renderAllViews();
+
+            // 2. Connect directly to the exact same Firebase Realtime Database (elfardous-3e1e7)
+            try {
+                const fbApp = initializeApp(firebaseConfig);
+                rtdb = getDatabase(fbApp);
+                unionDbRef = ref(rtdb, 'elfardous_union_portal/main_state');
+
+                // Setup Live Device Presence Counter (recorded for every visitor/device, shown ONLY to admins)
+                setupDevicePresence(rtdb);
+
+                onValue(unionDbRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.val();
+                        if (data && data.payload) {
+                            try {
+                                const parsed = typeof data.payload === 'string'
+                                    ? JSON.parse(data.payload)
+                                    : data.payload;
+                                appState = {
+                                    settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+                                    articles: Array.isArray(parsed.articles) ? parsed.articles : [],
+                                    albums: Array.isArray(parsed.albums) && parsed.albums.length > 0 ? parsed.albums : [...DEFAULT_ALBUMS],
+                                    gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [],
+                                    members: Array.isArray(parsed.members) ? parsed.members : [...DEFAULT_MEMBERS],
+                                    supervisors: Array.isArray(parsed.supervisors) ? parsed.supervisors : []
+                                };
+                                saveToLocalStorage();
+                                applySettingsToUI();
+                                renderAllViews();
+                                updateCloudStatus(true, 'متصل بقاعدة البيانات السحابية (مزامنة فورية بين الأجهزة)');
+                            } catch (parseErr) {
+                                console.error('Error parsing cloud payload:', parseErr);
+                            }
+                        }
+                    } else {
+                        persistStateToCloud(true);
+                    }
+                }, (error) => {
+                    console.warn('Realtime Database listener warning:', error);
+                    updateCloudStatus(false, 'تعذر الاتصال بالسحابة - يعمل محلياً');
+                });
+            } catch (err) {
+                console.warn('Firebase init fallback:', err);
+                updateCloudStatus(false, 'محفوظ في ذاكرة المتصفح');
+            }
+        }
+
+        // ==========================================
+        // LIVE ONLINE DEVICES TRACKING (SHOWN TO ADMINS ONLY)
+        // ==========================================
+        function setupDevicePresence(database) {
+            try {
+                const connectedRef = ref(database, '.info/connected');
+                const presenceListRef = ref(database, 'elfardous_union_portal/online_devices');
+
+                // Create a unique session ID per open tab/device
+                let sessionId = sessionStorage.getItem('elfardous_device_session');
+                if (!sessionId) {
+                    sessionId = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+                    sessionStorage.setItem('elfardous_device_session', sessionId);
+                }
+                const myDeviceRef = ref(database, `elfardous_union_portal/online_devices/${sessionId}`);
+
+                onValue(connectedRef, (snap) => {
+                    if (snap.val() === true) {
+                        onDisconnect(myDeviceRef).remove();
+                        set(myDeviceRef, {
+                            connectedAt: serverTimestamp(),
+                            ua: navigator.userAgent.slice(0, 60)
+                        });
+                    }
+                });
+
+                window.addEventListener('beforeunload', () => {
+                    remove(myDeviceRef).catch(() => {});
+                });
+
+                onValue(presenceListRef, (snap) => {
+                    if (snap.exists()) {
+                        const val = snap.val();
+                        onlineDevicesCount = Object.keys(val).length;
+                    } else {
+                        onlineDevicesCount = 1;
+                    }
+                    updateOnlineDevicesUI();
+                });
+            } catch (e) {
+                console.warn('Presence tracking info:', e);
+            }
+        }
+
+        function updateOnlineDevicesUI() {
+            const countEl = document.getElementById('online-devices-count');
+            const badgeEl = document.getElementById('admin-online-devices-badge');
+            const isAdmin = currentUser.role === 'super_admin' || currentUser.role === 'sub_admin';
+
+            if (countEl) {
+                countEl.textContent = onlineDevicesCount;
+            }
+            if (badgeEl) {
+                if (isAdmin) {
+                    badgeEl.classList.remove('hidden');
+                    badgeEl.classList.add('flex');
+                } else {
+                    badgeEl.classList.add('hidden');
+                    badgeEl.classList.remove('flex');
+                }
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('LocalStorage quota warning:', e);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+                        articles: Array.isArray(parsed.articles) ? parsed.articles : [...DEFAULT_ARTICLES],
+                        albums: Array.isArray(parsed.albums) && parsed.albums.length > 0 ? parsed.albums : [...DEFAULT_ALBUMS],
+                        gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [...DEFAULT_GALLERY],
+                        members: Array.isArray(parsed.members) ? parsed.members : [...DEFAULT_MEMBERS],
+                        supervisors: Array.isArray(parsed.supervisors) ? parsed.supervisors : []
+                    };
+                }
+            } catch (e) {
+                console.warn('Error loading from localStorage:', e);
+            }
+        }
+
+        async function persistStateToCloud(silent = false) {
+            saveToLocalStorage();
+
+            if (!unionDbRef) {
+                if (!silent) showToast('تم حفظ التعديلات محلياً', 'info');
+                return;
+            }
+
+            if (isSavingToCloud) return;
+            isSavingToCloud = true;
+            updateCloudStatus(true, 'جاري المزامنة السحابية...');
+
+            try {
+                await set(unionDbRef, {
+                    payload: JSON.stringify(appState),
+                    updatedAt: Date.now()
+                });
+                updateCloudStatus(true, 'تم الحفظ والمزامنة بين جميع الأجهزة');
+                if (!silent) showToast('تم حفظ التعديلات ومزامنتها على كل الأجهزة بنجاح', 'success');
+            } catch (err) {
+                console.error('Failed saving to Realtime Database:', err);
+                updateCloudStatus(false, 'تم الحفظ محلياً (تعذر الوصول للسحابة)');
+                if (!silent) showToast('تم الحفظ محلياً؛ تأكد من الإنترنت وصلاحيات القاعدة', 'error');
+            } finally {
+                isSavingToCloud = false;
+            }
+        }
+
+        function updateCloudStatus(isOnline, message) {
+            const dot = document.getElementById('cloud-status-dot');
+            const text = document.getElementById('cloud-status-text');
+            if (dot) {
+                dot.className = isOnline
+                    ? 'w-2.5 h-2.5 rounded-full bg-emerald-500'
+                    : 'w-2.5 h-2.5 rounded-full bg-amber-500';
+            }
+            if (text) text.textContent = message;
+        }
+
+        // ==========================================
+        // IMAGE COMPRESSION HELPER
+        // ==========================================
+        function compressImageFile(file, maxWidth = 850, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ==========================================
+        // UI & BRANDING RENDERERS
+        // ==========================================
+        function renderLogoHTML() {
+            if (appState.settings.customLogo && appState.settings.customLogo.trim() !== '') {
+                return `<img src="${appState.settings.customLogo}" alt="شعار الاتحاد" class="w-full h-full object-cover rounded-full">`;
+            }
+            return DEFAULT_EMBLEM_SVG;
+        }
+
+        function applySettingsToUI() {
+            const s = appState.settings;
+            document.title = `${s.siteTitle} | Student Union`;
+
+            const logoHTML = renderLogoHTML();
+            ['gateway-logo-box', 'nav-logo-box', 'footer-logo-box', 'settings-logo-preview'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = logoHTML;
+            });
+
+            const textMappings = {
+                'gateway-site-title': s.siteTitle,
+                'nav-site-title': s.siteTitle,
+                'footer-site-title': s.siteTitle,
+                'hero-headline': s.heroHeadline,
+                'hero-subtitle': s.heroSubtitle,
+                'stat-committees-count': s.committeesCount || 5
+            };
+
+            for (const [id, val] of Object.entries(textMappings)) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            }
+
+            const setTitleInput = document.getElementById('setting-site-title');
+            const setCommInput = document.getElementById('setting-committees');
+            const setHeroHeadInput = document.getElementById('setting-hero-headline');
+            const setHeroSubInput = document.getElementById('setting-hero-subtitle');
+
+            if (setTitleInput) setTitleInput.value = s.siteTitle;
+            if (setCommInput) setCommInput.value = s.committeesCount || 5;
+            if (setHeroHeadInput) setHeroHeadInput.value = s.heroHeadline;
+            if (setHeroSubInput) setHeroSubInput.value = s.heroSubtitle;
+        }
+
+        function renderAllViews() {
+            const statArt = document.getElementById('stat-articles-count');
+            const statGal = document.getElementById('stat-gallery-count');
+            if (statArt) statArt.textContent = appState.articles.length;
+            if (statGal) statGal.textContent = appState.gallery.length;
+
+            renderVisitorArticles();
+            renderVisitorMembers();
+            renderAlbumsUI();
+            renderVisitorGallery();
+            renderAdminArticlesList();
+            renderAdminGalleryGrid();
+            renderAdminMembersGrid();
+            renderSupervisorsList();
+            updateOnlineDevicesUI();
+        }
+
+        // ==========================================
+        // NAVIGATION & AUTHENTICATION FLOW
+        // ==========================================
+        window.enterVisitorMode = function() {
+            currentUser = { role: 'visitor', name: 'متفرج', isPreviewingVisitor: false };
+            showAppShell('visitor');
+        };
+
+        window.openAdminLoginModal = function() {
+            const modal = document.getElementById('admin-login-modal');
+            const input = document.getElementById('admin-pin-input');
+            const alertBox = document.getElementById('login-error-alert');
+            if (input) input.value = '';
+            if (alertBox) alertBox.classList.add('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => input && input.focus(), 80);
+            }
+        };
+
+        window.closeAdminLoginModal = function() {
+            const modal = document.getElementById('admin-login-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.handleAdminPinSubmit = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            const alertBox = document.getElementById('login-error-alert');
+
+            if (pin === SUPER_ADMIN_PIN) {
+                currentUser = {
+                    role: 'super_admin',
+                    name: 'المشرف الأول',
+                    isPreviewingVisitor: false
+                };
+                closeAdminLoginModal();
+                showAppShell('admin');
+                showToast('مرحباً بك! تم الدخول بصلاحيات المشرف الأول', 'success');
+                return;
+            }
+
+            const matchedSup = appState.supervisors.find(s => s.pin === pin);
+            if (matchedSup) {
+                currentUser = {
+                    role: 'sub_admin',
+                    id: matchedSup.id,
+                    name: matchedSup.name,
+                    roleTitle: matchedSup.roleTitle,
+                    pin: matchedSup.pin,
+                    isPreviewingVisitor: false
+                };
+                closeAdminLoginModal();
+                showAppShell('admin');
+                showToast(`مرحباً بك يا ${matchedSup.name}`, 'success');
+                return;
+            }
+
+            if (alertBox) alertBox.classList.remove('hidden');
+        };
+
+        function showAppShell(targetView) {
+            const gateway = document.getElementById('gateway-screen');
+            const shell = document.getElementById('app-shell');
+            const visitorView = document.getElementById('visitor-view');
+            const adminView = document.getElementById('admin-view');
+            const visitorNavLinks = document.getElementById('visitor-nav-links');
+            const rolePill = document.getElementById('current-role-pill');
+            const btnTogglePreview = document.getElementById('btn-toggle-preview');
+            const btnTogglePreviewText = document.getElementById('btn-toggle-preview-text');
+            const btnNavAdminLogin = document.getElementById('btn-nav-admin-login');
+
+            if (gateway) gateway.classList.add('hidden');
+            if (shell) {
+                shell.classList.remove('hidden');
+                shell.classList.add('flex');
+            }
+
+            const isAdmin = currentUser.role === 'super_admin' || currentUser.role === 'sub_admin';
+            updateOnlineDevicesUI();
+
+            if (targetView === 'admin' && isAdmin) {
+                currentUser.isPreviewingVisitor = false;
+                visitorView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                if (visitorNavLinks) visitorNavLinks.classList.add('md:hidden');
+
+                if (rolePill) {
+                    rolePill.innerHTML = `<i class="fa-solid fa-user-shield text-crimson-600"></i> <span>${currentUser.name}</span>`;
+                }
+                if (btnTogglePreview) {
+                    btnTogglePreview.classList.remove('hidden');
+                    btnTogglePreview.classList.add('inline-flex');
+                }
+                if (btnTogglePreviewText) btnTogglePreviewText.textContent = 'معاينة كمتفرج';
+                if (btnNavAdminLogin) btnNavAdminLogin.classList.add('hidden');
+
+                configureAdminDashboardPermissions();
+            } else {
+                visitorView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                if (visitorNavLinks) visitorNavLinks.classList.remove('md:hidden');
+
+                if (isAdmin) {
+                    currentUser.isPreviewingVisitor = true;
+                    if (rolePill) {
+                        rolePill.innerHTML = `<i class="fa-solid fa-eye text-amber-600"></i> <span>معاينة المتفرج</span>`;
+                    }
+                    if (btnTogglePreview) {
+                        btnTogglePreview.classList.remove('hidden');
+                        btnTogglePreview.classList.add('inline-flex');
+                    }
+                    if (btnTogglePreviewText) btnTogglePreviewText.textContent = 'العودة للوحة المشرف';
+                    if (btnNavAdminLogin) btnNavAdminLogin.classList.add('hidden');
+                } else {
+                    if (rolePill) {
+                        rolePill.innerHTML = `<i class="fa-solid fa-eye text-navy-700"></i> <span>وضع المتفرج</span>`;
+                    }
+                    if (btnTogglePreview) btnTogglePreview.classList.add('hidden');
+                    if (btnNavAdminLogin) {
+                        btnNavAdminLogin.classList.remove('hidden');
+                        btnNavAdminLogin.classList.add('inline-flex');
+                    }
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.toggleAdminVisitorPreview = function() {
+            if (currentUser.isPreviewingVisitor) {
+                showAppShell('admin');
+            } else {
+                showAppShell('visitor');
+            }
+        };
+
+        window.returnToGateway = function() {
+            currentUser = { role: 'visitor', name: 'متفرج', isPreviewingVisitor: false };
+            updateOnlineDevicesUI();
+            const gateway = document.getElementById('gateway-screen');
+            const shell = document.getElementById('app-shell');
+            if (shell) {
+                shell.classList.add('hidden');
+                shell.classList.remove('flex');
+            }
+            if (gateway) gateway.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.scrollToTop = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ==========================================
+        // VISITOR ARTICLES, MEMBERS & ALBUMS GALLERY
+        // ==========================================
+        window.setArticleFilter = function(category) {
+            activeArticleFilter = category;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-pill active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white whitespace-nowrap transition-all cursor-pointer';
+                } else {
+                    btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 whitespace-nowrap transition-all cursor-pointer';
+                }
+            });
+            renderVisitorArticles();
+        };
+
+        window.renderVisitorArticles = function() {
+            const grid = document.getElementById('visitor-articles-grid');
+            if (!grid) return;
+
+            const searchInput = document.getElementById('visitor-search-input');
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+            const filtered = appState.articles.filter(art => {
+                const matchesCat = activeArticleFilter === 'الكل' || art.category === activeArticleFilter;
+                const matchesSearch = !query ||
+                    art.title.toLowerCase().includes(query) ||
+                    art.content.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-slate-200">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-regular fa-folder-open"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-navy-900">لا توجد مقالات مطابقة للبحث</h4>
+                        <p class="text-sm text-slate-500 mt-1">جرب اختيار تصنيف آخر أو مسح كلمة البحث.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(art => {
+                const cover = art.image || createPlaceholderCover(art.title);
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col group">
+                        <div class="relative h-52 bg-slate-100 overflow-hidden">
+                            <img src="${cover}" alt="${escapeHTML(art.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-navy-900/90 backdrop-blur-sm text-white text-xs font-bold shadow">
+                                ${escapeHTML(art.category)}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-3 text-xs text-slate-400 mb-2.5">
+                                <span><i class="fa-regular fa-calendar ml-1"></i>${escapeHTML(art.date)}</span>
+                                <span>•</span>
+                                <span><i class="fa-solid fa-user-pen ml-1"></i>${escapeHTML(art.author || 'اتحاد الطلاب')}</span>
+                            </div>
+                            <h4 class="text-lg font-extrabold text-navy-900 group-hover:text-crimson-600 transition-colors line-clamp-2 mb-2.5">
+                                ${escapeHTML(art.title)}
+                            </h4>
+                            <p class="text-slate-600 text-sm leading-relaxed line-clamp-3 mb-5 flex-grow">
+                                ${escapeHTML(art.content)}
+                            </p>
+                            <button onclick="openArticleReader('${art.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-navy-900 text-navy-900 hover:text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer border border-slate-200 hover:border-navy-900">
+                                <span>اقرأ التفاصيل كاملة</span>
+                                <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        };
+
+        function renderVisitorMembers() {
+            const grid = document.getElementById('visitor-members-grid');
+            if (!grid) return;
+
+            if (!appState.members || appState.members.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-slate-50 rounded-3xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-500 font-bold">لم يتم إضافة أعضاء بعد.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = appState.members.map(mem => {
+                const avatar = mem.photo || createAvatarPlaceholder(mem.name);
+                return `
+                    <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/90 shadow-card hover:shadow-soft transition-all duration-300 text-center flex flex-col items-center group">
+                        <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-navy-900 via-navy-700 to-crimson-600 mb-4 shadow-md group-hover:scale-105 transition-transform">
+                            <img src="${avatar}" alt="${escapeHTML(mem.name)}" class="w-full h-full object-cover rounded-full bg-white">
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-crimson-50 text-crimson-600 text-xs font-extrabold mb-2">
+                            ${escapeHTML(mem.role)}
+                        </span>
+                        <h4 class="text-lg font-black text-navy-900 mb-1.5">${escapeHTML(mem.name)}</h4>
+                        ${mem.bio ? `<p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHTML(mem.bio)}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAlbumsUI() {
+            const albums = Array.isArray(appState.albums) && appState.albums.length > 0 ? appState.albums : [...DEFAULT_ALBUMS];
+
+            // 1. Visitor albums bar
+            const visitorBar = document.getElementById('visitor-albums-bar');
+            if (visitorBar) {
+                const allCount = appState.gallery.length;
+                const allBtn = `
+                    <button onclick="setAlbumFilter('الكل')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${activeAlbumFilter === 'الكل' ? 'bg-navy-900 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-200/70 border border-slate-200'}">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>كل الألبومات (${allCount})</span>
+                    </button>
+                `;
+                const albumBtns = albums.map(alb => {
+                    const count = appState.gallery.filter(g => (g.album || 'الأنشطة العامة') === alb).length;
+                    const active = activeAlbumFilter === alb;
+                    return `
+                        <button onclick="setAlbumFilter('${escapeHTML(alb).replace(/'/g, "\'")}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${active ? 'bg-crimson-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-200/70 border border-slate-200'}">
+                            <i class="fa-solid fa-folder-open ${active ? 'text-gold-400' : 'text-gold-600'}"></i>
+                            <span>${escapeHTML(alb)} (${count})</span>
+                        </button>
+                    `;
+                }).join('');
+                visitorBar.innerHTML = allBtn + albumBtns;
+            }
+
+            // 2. Admin album select dropdown
+            const albumSelect = document.getElementById('gallery-album-select');
+            if (albumSelect) {
+                const currentVal = albumSelect.value;
+                albumSelect.innerHTML = albums.map(alb => `<option value="${escapeHTML(alb)}">${escapeHTML(alb)}</option>`).join('');
+                if (currentVal && albums.includes(currentVal)) albumSelect.value = currentVal;
+            }
+
+            // 3. Admin filter dropdown
+            const adminFilter = document.getElementById('admin-gallery-album-filter');
+            if (adminFilter) {
+                const prev = adminFilter.value || 'الكل';
+                adminFilter.innerHTML = `<option value="الكل">كل الألبومات</option>` + albums.map(alb => `<option value="${escapeHTML(alb)}">${escapeHTML(alb)}</option>`).join('');
+                adminFilter.value = prev;
+            }
+
+            // 4. Admin albums chips
+            const chips = document.getElementById('admin-albums-chips');
+            if (chips) {
+                chips.innerHTML = albums.map(alb => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold border border-slate-200">
+                        <i class="fa-solid fa-folder text-gold-600"></i>
+                        <span>${escapeHTML(alb)}</span>
+                        ${albums.length > 1 ? `<button type="button" onclick="deleteAlbum('${escapeHTML(alb).replace(/'/g, "\'")}')" class="text-slate-400 hover:text-crimson-600 mr-1 cursor-pointer" title="حذف الألبوم"><i class="fa-solid fa-xmark"></i></button>` : ''}
+                    </span>
+                `).join('');
+            }
+        }
+
+        window.setAlbumFilter = function(albumName) {
+            activeAlbumFilter = albumName;
+            renderAlbumsUI();
+            renderVisitorGallery();
+        };
+
+        function renderVisitorGallery() {
+            const grid = document.getElementById('visitor-gallery-grid');
+            if (!grid) return;
+
+            const filtered = activeAlbumFilter === 'الكل'
+                ? appState.gallery
+                : appState.gallery.filter(item => (item.album || 'الأنشطة العامة') === activeAlbumFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-500 font-bold">لا توجد صور في هذا الألبوم حتى الآن.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openPhotoLightbox('${item.id}')" class="group relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] shadow-card cursor-pointer border border-slate-200">
+                    <img src="${item.url}" alt="${escapeHTML(item.caption)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-navy-900/85 backdrop-blur-sm text-gold-400 text-[11px] font-bold">
+                        <i class="fa-solid fa-folder ml-1"></i>${escapeHTML(item.album || 'الأنشطة العامة')}
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <span class="text-[11px] text-gold-400 font-bold mb-1">${escapeHTML(item.date || '')}</span>
+                        <p class="text-white text-sm font-bold line-clamp-2 leading-snug">${escapeHTML(item.caption)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.openArticleReader = function(articleId) {
+            const art = appState.articles.find(a => a.id === articleId);
+            if (!art) return;
+
+            document.getElementById('reader-article-image').src = art.image || createPlaceholderCover(art.title);
+            document.getElementById('reader-article-category').textContent = art.category;
+            document.getElementById('reader-article-date').textContent = art.date;
+            document.getElementById('reader-article-author').textContent = art.author || 'اتحاد الطلاب';
+            document.getElementById('reader-article-title').textContent = art.title;
+            document.getElementById('reader-article-content').textContent = art.content;
+
+            const modal = document.getElementById('article-reader-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeArticleReader = function() {
+            const modal = document.getElementById('article-reader-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.openPhotoLightbox = function(photoId) {
+            const item = appState.gallery.find(g => g.id === photoId);
+            if (!item) return;
+
+            document.getElementById('lightbox-img').src = item.url;
+            document.getElementById('lightbox-caption').textContent = `${item.album ? '[' + item.album + '] ' : ''}${item.caption}`;
+
+            const modal = document.getElementById('photo-lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closePhotoLightbox = function() {
+            const modal = document.getElementById('photo-lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // ==========================================
+        // ADMIN DASHBOARD LOGIC & TABS
+        // ==========================================
+        function configureAdminDashboardPermissions() {
+            const isSuper = currentUser.role === 'super_admin';
+            const supTabBtn = document.getElementById('tab-btn-supervisors');
+            const badgeLevel = document.getElementById('admin-badge-level');
+            const welcomeName = document.getElementById('admin-welcome-name');
+            const ownPinCard = document.getElementById('sub-admin-own-pin-card');
+            const ownPinValue = document.getElementById('sub-admin-own-pin-value');
+
+            if (badgeLevel) {
+                badgeLevel.textContent = isSuper ? 'المشرف الأول (صلاحيات كاملة)' : (currentUser.roleTitle || 'مشرف معتمد');
+            }
+            if (welcomeName) {
+                welcomeName.textContent = `أهلاً بك، ${currentUser.name}`;
+            }
+
+            if (ownPinCard && ownPinValue) {
+                if (!isSuper && currentUser.role === 'sub_admin') {
+                    const latestSup = appState.supervisors.find(s => s.id === currentUser.id) || currentUser;
+                    ownPinValue.textContent = latestSup.pin || '----';
+                    ownPinCard.classList.remove('hidden');
+                    ownPinCard.classList.add('flex');
+                } else {
+                    ownPinCard.classList.add('hidden');
+                    ownPinCard.classList.remove('flex');
+                }
+            }
+
+            if (supTabBtn) {
+                if (isSuper) {
+                    supTabBtn.classList.remove('hidden');
+                    supTabBtn.classList.add('flex');
+                } else {
+                    supTabBtn.classList.add('hidden');
+                    supTabBtn.classList.remove('flex');
+                    if (activeAdminTab === 'supervisors') {
+                        activeAdminTab = 'articles';
+                    }
+                }
+            }
+
+            updateOnlineDevicesUI();
+            switchAdminTab(activeAdminTab);
+        }
+
+        window.switchAdminTab = function(tabName) {
+            if (tabName === 'supervisors' && currentUser.role !== 'super_admin') {
+                tabName = 'articles';
+            }
+            activeAdminTab = tabName;
+
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                const isTarget = btn.dataset.tab === tabName;
+                if (btn.dataset.tab === 'supervisors') {
+                    btn.className = isTarget
+                        ? 'admin-tab active px-5 py-3 rounded-xl text-sm font-bold bg-crimson-600 text-white flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer'
+                        : 'admin-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-crimson-600 hover:bg-crimson-50 border border-crimson-200 flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer';
+                } else {
+                    btn.className = isTarget
+                        ? 'admin-tab active px-5 py-3 rounded-xl text-sm font-bold bg-navy-900 text-white flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer'
+                        : 'admin-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer';
+                }
+            });
+
+            document.querySelectorAll('.admin-tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('grid');
+            });
+
+            const activePanel = document.getElementById(`admin-tab-${tabName}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+                if (tabName !== 'settings') {
+                    activePanel.classList.add('grid');
+                }
+            }
+        };
+
+        // ==========================================
+        // ADMIN: ARTICLES CRUD
+        // ==========================================
+        window.handleArticleImageUpload = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file, 850, 0.72);
+                document.getElementById('article-image-url').value = compressed;
+                document.getElementById('article-image-preview').src = compressed;
+                document.getElementById('article-image-preview-wrap').classList.remove('hidden');
+            } catch (err) {
+                showToast('تعذر معالجة الصورة المختارة', 'error');
+            }
+        };
+
+        window.clearArticleImage = function() {
+            document.getElementById('article-image-url').value = '';
+            document.getElementById('article-file-input').value = '';
+            document.getElementById('article-image-preview-wrap').classList.add('hidden');
+        };
+
+        window.handleSaveArticle = async function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-article-id').value;
+            const title = document.getElementById('article-title-input').value.trim();
+            const category = document.getElementById('article-category-input').value;
+            const imageVal = document.getElementById('article-image-url').value.trim();
+            const content = document.getElementById('article-content-input').value.trim();
+
+            if (!title || !content) return;
+
+            if (editId) {
+                const idx = appState.articles.findIndex(a => a.id === editId);
+                if (idx !== -1) {
+                    appState.articles[idx] = {
+                        ...appState.articles[idx],
+                        title,
+                        category,
+                        image: imageVal || appState.articles[idx].image,
+                        content
+                    };
+                }
+            } else {
+                const newArticle = {
+                    id: 'art-' + Date.now(),
+                    title,
+                    category,
+                    date: new Date().toISOString().split('T')[0],
+                    author: currentUser.name,
+                    image: imageVal || createPlaceholderCover(title),
+                    content
+                };
+                appState.articles.unshift(newArticle);
+            }
+
+            resetArticleForm();
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        window.editArticle = function(id) {
+            const art = appState.articles.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('edit-article-id').value = art.id;
+            document.getElementById('article-title-input').value = art.title;
+            document.getElementById('article-category-input').value = art.category;
+            document.getElementById('article-image-url').value = art.image || '';
+            document.getElementById('article-content-input').value = art.content;
+
+            if (art.image) {
+                document.getElementById('article-image-preview').src = art.image;
+                document.getElementById('article-image-preview-wrap').classList.remove('hidden');
+            }
+
+            document.getElementById('article-form-title').innerHTML = `<i class="fa-solid fa-pen text-crimson-600"></i> <span>تعديل المقال</span>`;
+            document.getElementById('btn-submit-article').innerHTML = `<i class="fa-solid fa-check"></i> <span>حفظ التعديلات</span>`;
+            document.getElementById('btn-cancel-article-edit').classList.remove('hidden');
+
+            document.getElementById('article-form').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.resetArticleForm = function() {
+            document.getElementById('article-form').reset();
+            document.getElementById('edit-article-id').value = '';
+            clearArticleImage();
+            document.getElementById('article-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-crimson-600"></i> <span>نشر مقال أو خبر جديد</span>`;
+            document.getElementById('btn-submit-article').innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>نشر المقال وحفظه</span>`;
+            document.getElementById('btn-cancel-article-edit').classList.add('hidden');
+        };
+
+        window.deleteArticle = async function(id) {
+            appState.articles = appState.articles.filter(a => a.id !== id);
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        function renderAdminArticlesList() {
+            const list = document.getElementById('admin-articles-list');
+            const countEl = document.getElementById('admin-articles-count');
+            if (countEl) countEl.textContent = appState.articles.length;
+            if (!list) return;
+
+            if (appState.articles.length === 0) {
+                list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">لا توجد مقالات منشورة حالياً.</div>`;
+                return;
+            }
+
+            list.innerHTML = appState.articles.map(art => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <img src="${art.image || createPlaceholderCover(art.title)}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-100">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-50 text-navy-700 text-[11px] font-bold mb-1">${escapeHTML(art.category)}</span>
+                            <h4 class="font-bold text-navy-900 text-sm line-clamp-1">${escapeHTML(art.title)}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${escapeHTML(art.date)} • بواسطة: ${escapeHTML(art.author || 'المشرف')}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                        <button onclick="editArticle('${art.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-navy-900 text-slate-700 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-pen ml-1"></i>تعديل
+                        </button>
+                        <button onclick="deleteArticle('${art.id}')" class="px-3 py-1.5 rounded-lg bg-crimson-50 hover:bg-crimson-600 text-crimson-600 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-trash ml-1"></i>حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // ADMIN: ALBUMS & GALLERY CRUD
+        // ==========================================
+        window.handleAddAlbum = async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-album-name-input');
+            const name = input.value.trim();
+            if (!name) return;
+
+            if (!Array.isArray(appState.albums)) appState.albums = [...DEFAULT_ALBUMS];
+            if (appState.albums.includes(name)) {
+                showToast('هذا الألبوم موجود بالفعل', 'info');
+                return;
+            }
+
+            appState.albums.push(name);
+            input.value = '';
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        window.deleteAlbum = async function(albumName) {
+            if (!Array.isArray(appState.albums) || appState.albums.length <= 1) return;
+            appState.albums = appState.albums.filter(a => a !== albumName);
+            const fallbackAlbum = appState.albums[0];
+            appState.gallery = appState.gallery.map(item =>
+                item.album === albumName ? { ...item, album: fallbackAlbum } : item
+            );
+            if (activeAlbumFilter === albumName) activeAlbumFilter = 'الكل';
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        window.handleGalleryFileUpload = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file, 850, 0.72);
+                document.getElementById('gallery-url-input').value = compressed;
+                document.getElementById('gallery-image-preview').src = compressed;
+                document.getElementById('gallery-preview-wrap').classList.remove('hidden');
+            } catch (err) {
+                showToast('تعذر معالجة الصورة المختارة', 'error');
+            }
+        };
+
+        window.handleSavePhoto = async function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-photo-id').value;
+            const album = document.getElementById('gallery-album-select').value || (appState.albums[0] || 'الأنشطة العامة');
+            const urlVal = document.getElementById('gallery-url-input').value.trim();
+            const caption = document.getElementById('gallery-caption-input').value.trim();
+
+            if (!caption) return;
+
+            if (editId) {
+                const idx = appState.gallery.findIndex(g => g.id === editId);
+                if (idx !== -1) {
+                    appState.gallery[idx].album = album;
+                    appState.gallery[idx].caption = caption;
+                    if (urlVal) appState.gallery[idx].url = urlVal;
+                }
+            } else {
+                if (!urlVal) {
+                    showToast('يرجى اختيار صورة من جهازك أو وضع رابط صورة', 'error');
+                    return;
+                }
+                appState.gallery.unshift({
+                    id: 'gal-' + Date.now(),
+                    album,
+                    url: urlVal,
+                    caption,
+                    date: new Date().toISOString().split('T')[0]
+                });
+            }
+
+            resetPhotoForm();
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        window.editPhoto = function(id) {
+            const item = appState.gallery.find(g => g.id === id);
+            if (!item) return;
+
+            document.getElementById('edit-photo-id').value = item.id;
+            const sel = document.getElementById('gallery-album-select');
+            if (sel && item.album) sel.value = item.album;
+            document.getElementById('gallery-url-input').value = item.url;
+            document.getElementById('gallery-caption-input').value = item.caption;
+            document.getElementById('gallery-image-preview').src = item.url;
+            document.getElementById('gallery-preview-wrap').classList.remove('hidden');
+
+            document.getElementById('photo-form-title').innerHTML = `<i class="fa-solid fa-pen text-crimson-600"></i> <span>تعديل بيانات الصورة</span>`;
+            document.getElementById('btn-submit-photo').innerHTML = `<i class="fa-solid fa-check"></i> <span>حفظ التعديلات</span>`;
+            document.getElementById('btn-cancel-photo-edit').classList.remove('hidden');
+        };
+
+        window.resetPhotoForm = function() {
+            document.getElementById('photo-form').reset();
+            document.getElementById('edit-photo-id').value = '';
+            document.getElementById('gallery-preview-wrap').classList.add('hidden');
+            document.getElementById('photo-form-title').innerHTML = `<i class="fa-solid fa-camera text-crimson-600"></i> <span>إضافة صورة لألبوم</span>`;
+            document.getElementById('btn-submit-photo').innerHTML = `<i class="fa-solid fa-plus"></i> <span>حفظ في الألبوم</span>`;
+            document.getElementById('btn-cancel-photo-edit').classList.add('hidden');
+        };
+
+        window.deletePhoto = async function(id) {
+            appState.gallery = appState.gallery.filter(g => g.id !== id);
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        window.renderAdminGalleryGrid = function() {
+            const grid = document.getElementById('admin-gallery-grid');
+            const countEl = document.getElementById('admin-gallery-count');
+            const filterSel = document.getElementById('admin-gallery-album-filter');
+            const filterVal = filterSel ? filterSel.value : 'الكل';
+
+            const items = filterVal === 'الكل'
+                ? appState.gallery
+                : appState.gallery.filter(g => (g.album || 'الأنشطة العامة') === filterVal);
+
+            if (countEl) countEl.textContent = items.length;
+            if (!grid) return;
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">لا توجد صور في هذا الألبوم حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col">
+                    <div class="relative">
+                        <img src="${item.url}" alt="${escapeHTML(item.caption)}" class="w-full h-36 object-cover">
+                        <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-navy-900/85 text-gold-400 text-[10px] font-bold">
+                            ${escapeHTML(item.album || 'الأنشطة العامة')}
+                        </span>
+                    </div>
+                    <div class="p-3.5 flex-grow flex flex-col justify-between">
+                        <p class="text-xs font-bold text-navy-900 line-clamp-2 mb-3">${escapeHTML(item.caption)}</p>
+                        <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+                            <button onclick="editPhoto('${item.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-navy-900 text-slate-700 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                                تعديل
+                            </button>
+                            <button onclick="deletePhoto('${item.id}')" class="px-2.5 py-1 rounded-lg bg-crimson-50 hover:bg-crimson-600 text-crimson-600 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // ==========================================
+        // ADMIN: IMPORTANT MEMBERS CRUD
+        // ==========================================
+        window.handleMemberPhotoUpload = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file, 450, 0.8);
+                document.getElementById('member-photo-url').value = compressed;
+                document.getElementById('member-image-preview').src = compressed;
+                document.getElementById('member-preview-wrap').classList.remove('hidden');
+            } catch (err) {
+                showToast('تعذر معالجة الصورة الشخصية', 'error');
+            }
+        };
+
+        window.handleSaveMember = async function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-member-id').value;
+            const photoVal = document.getElementById('member-photo-url').value.trim();
+            const name = document.getElementById('member-name-input').value.trim();
+            const role = document.getElementById('member-role-input').value.trim();
+            const bio = document.getElementById('member-bio-input').value.trim();
+
+            if (!name || !role) return;
+            if (!Array.isArray(appState.members)) appState.members = [];
+
+            if (editId) {
+                const idx = appState.members.findIndex(m => m.id === editId);
+                if (idx !== -1) {
+                    appState.members[idx] = {
+                        ...appState.members[idx],
+                        name,
+                        role,
+                        bio,
+                        photo: photoVal || appState.members[idx].photo
+                    };
+                }
+            } else {
+                appState.members.push({
+                    id: 'mem-' + Date.now(),
+                    name,
+                    role,
+                    bio,
+                    photo: photoVal || createAvatarPlaceholder(name)
+                });
+            }
+
+            resetMemberForm();
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        window.editMember = function(id) {
+            const mem = appState.members.find(m => m.id === id);
+            if (!mem) return;
+
+            document.getElementById('edit-member-id').value = mem.id;
+            document.getElementById('member-photo-url').value = mem.photo || '';
+            document.getElementById('member-name-input').value = mem.name;
+            document.getElementById('member-role-input').value = mem.role;
+            document.getElementById('member-bio-input').value = mem.bio || '';
+
+            if (mem.photo) {
+                document.getElementById('member-image-preview').src = mem.photo;
+                document.getElementById('member-preview-wrap').classList.remove('hidden');
+            }
+
+            document.getElementById('member-form-title').innerHTML = `<i class="fa-solid fa-pen text-crimson-600"></i> <span>تعديل بيانات العضو</span>`;
+            document.getElementById('btn-submit-member').innerHTML = `<i class="fa-solid fa-check"></i> <span>حفظ التعديلات</span>`;
+            document.getElementById('btn-cancel-member-edit').classList.remove('hidden');
+        };
+
+        window.resetMemberForm = function() {
+            document.getElementById('member-form').reset();
+            document.getElementById('edit-member-id').value = '';
+            document.getElementById('member-preview-wrap').classList.add('hidden');
+            document.getElementById('member-form-title').innerHTML = `<i class="fa-solid fa-user-plus text-crimson-600"></i> <span>إضافة عضو مهم</span>`;
+            document.getElementById('btn-submit-member').innerHTML = `<i class="fa-solid fa-check"></i> <span>حفظ العضو</span>`;
+            document.getElementById('btn-cancel-member-edit').classList.add('hidden');
+        };
+
+        window.deleteMember = async function(id) {
+            appState.members = appState.members.filter(m => m.id !== id);
+            renderAllViews();
+            await persistStateToCloud();
+        };
+
+        function renderAdminMembersGrid() {
+            const grid = document.getElementById('admin-members-grid');
+            const countEl = document.getElementById('admin-members-count');
+            const members = Array.isArray(appState.members) ? appState.members : [];
+            if (countEl) countEl.textContent = members.length;
+            if (!grid) return;
+
+            if (members.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">لا يوجد أعضاء مسجلون حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = members.map(mem => `
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col items-center text-center">
+                    <img src="${mem.photo || createAvatarPlaceholder(mem.name)}" alt="${escapeHTML(mem.name)}" class="w-20 h-20 rounded-full object-cover border-2 border-slate-100 mb-3">
+                    <span class="px-2.5 py-0.5 rounded-full bg-crimson-50 text-crimson-600 text-[11px] font-bold mb-1">${escapeHTML(mem.role)}</span>
+                    <h4 class="font-bold text-navy-900 text-sm line-clamp-1 mb-1">${escapeHTML(mem.name)}</h4>
+                    <p class="text-xs text-slate-500 line-clamp-2 mb-3 flex-grow">${escapeHTML(mem.bio || '')}</p>
+                    <div class="w-full flex items-center justify-center gap-2 pt-2 border-t border-slate-100">
+                        <button onclick="editMember('${mem.id}')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-navy-900 text-slate-700 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                            تعديل
+                        </button>
+                        <button onclick="deleteMember('${mem.id}')" class="px-3 py-1 rounded-lg bg-crimson-50 hover:bg-crimson-600 text-crimson-600 hover:text-white text-xs font-bold transition-colors cursor-pointer">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // ADMIN: SETTINGS & LOGO CUSTOMIZATION
+        // ==========================================
+        window.handleLogoUpload = async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const compressedLogo = await compressImageFile(file, 360, 0.85);
+                appState.settings.customLogo = compressedLogo;
+                applySettingsToUI();
+                await persistStateToCloud();
+            } catch (err) {
+                showToast('تعذر تحميل صورة الشعار', 'error');
+            }
+        };
+
+        window.resetDefaultLogo = async function() {
+            appState.settings.customLogo = '';
+            applySettingsToUI();
+            await persistStateToCloud();
+        };
+
+        window.handleSaveSettings = async function(e) {
+            e.preventDefault();
+            appState.settings.siteTitle = document.getElementById('setting-site-title').value.trim() || DEFAULT_SETTINGS.siteTitle;
+            appState.settings.committeesCount = parseInt(document.getElementById('setting-committees').value, 10) || 5;
+            appState.settings.heroHeadline = document.getElementById('setting-hero-headline').value.trim() || DEFAULT_SETTINGS.heroHeadline;
+            appState.settings.heroSubtitle = document.getElementById('setting-hero-subtitle').value.trim() || DEFAULT_SETTINGS.heroSubtitle;
+
+            applySettingsToUI();
+            await persistStateToCloud();
+        };
+
+        // ==========================================
+        // SUPER ADMIN: SUPERVISORS MANAGEMENT
+        // ==========================================
+        window.handleAddSupervisor = async function(e) {
+            e.preventDefault();
+            if (currentUser.role !== 'super_admin') {
+                showToast('إضافة المشرفين متاحة للمشرف الأول فقط', 'error');
+                return;
+            }
+
+            const name = document.getElementById('sup-name-input').value.trim();
+            const roleTitle = document.getElementById('sup-role-input').value.trim();
+            const pin = document.getElementById('sup-pin-input').value.trim();
+
+            if (!name || !pin) return;
+
+            if (pin === SUPER_ADMIN_PIN || appState.supervisors.some(s => s.pin === pin)) {
+                showToast('هذا الرقم السري مستخدم بالفعل، يرجى اختيار رقم سري آخر', 'error');
+                return;
+            }
+
+            appState.supervisors.push({
+                id: 'sup-' + Date.now(),
+                name,
+                roleTitle: roleTitle || 'مشرف معتمد',
+                pin
+            });
+
+            e.target.reset();
+            renderSupervisorsList();
+            await persistStateToCloud();
+        };
+
+        window.updateSupervisorPin = async function(supId) {
+            if (currentUser.role !== 'super_admin') {
+                showToast('تعديل الأرقام السرية متاح للمشرف الأول فقط', 'error');
+                return;
+            }
+            const input = document.getElementById(`pin-edit-${supId}`);
+            if (!input) return;
+
+            const newPin = input.value.trim();
+            if (!newPin || newPin.length < 4) {
+                showToast('الرقم السري يجب أن يكون 4 أرقام أو أحرف على الأقل', 'error');
+                return;
+            }
+            if (newPin === SUPER_ADMIN_PIN || appState.supervisors.some(s => s.id !== supId && s.pin === newPin)) {
+                showToast('الرقم السري مستخدم لمشرف آخر', 'error');
+                return;
+            }
+
+            const sup = appState.supervisors.find(s => s.id === supId);
+            if (sup) {
+                sup.pin = newPin;
+                await persistStateToCloud();
+            }
+        };
+
+        window.deleteSupervisor = async function(supId) {
+            if (currentUser.role !== 'super_admin') return;
+            appState.supervisors = appState.supervisors.filter(s => s.id !== supId);
+            renderSupervisorsList();
+            await persistStateToCloud();
+        };
+
+        function renderSupervisorsList() {
+            if (currentUser.role === 'sub_admin') {
+                const latestSup = appState.supervisors.find(s => s.id === currentUser.id);
+                const ownPinValue = document.getElementById('sub-admin-own-pin-value');
+                if (latestSup && ownPinValue) {
+                    ownPinValue.textContent = latestSup.pin;
+                }
+            }
+
+            const list = document.getElementById('supervisors-list');
+            if (!list) return;
+
+            if (currentUser.role !== 'super_admin') {
+                list.innerHTML = '';
+                return;
+            }
+
+            if (appState.supervisors.length === 0) {
+                list.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                        لم تقم بإضافة مشرفين إضافيين بعد. استخدم النموذج لإضافة مشرف جديد وتحديد رقمه السري.
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = appState.supervisors.map(sup => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-navy-900 text-sm">${escapeHTML(sup.name)}</h4>
+                        <p class="text-xs text-slate-500">${escapeHTML(sup.roleTitle)}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-white border border-slate-200 rounded-xl px-2.5 py-1">
+                            <span class="text-[11px] text-slate-400 ml-1.5">PIN:</span>
+                            <input type="text" id="pin-edit-${sup.id}" value="${escapeHTML(sup.pin)}" dir="ltr" class="w-20 text-xs font-mono font-bold text-navy-900 outline-none text-center">
+                        </div>
+                        <button onclick="updateSupervisorPin('${sup.id}')" title="تحديث الرقم السري" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-700 text-white text-xs font-bold transition-colors cursor-pointer">
+                            حفظ
+                        </button>
+                        <button onclick="deleteSupervisor('${sup.id}')" title="حذف المشرف" class="w-8 h-8 rounded-xl bg-crimson-50 hover:bg-crimson-600 text-crimson-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-crimson-600 text-white',
+                info: 'bg-navy-900 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Start App
+        initApplication();
+    </script>
+</body>
+</html>
